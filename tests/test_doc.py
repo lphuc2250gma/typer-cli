@@ -80,6 +80,25 @@ def test_doc_no_typer():
     assert "No Typer app found" in result.stderr
 
 
+def test_doc_no_name():
+    result = subprocess.run(
+        [
+            "coverage",
+            "run",
+            "-m",
+            "typer_cli",
+            "tests.assets.multi_app",
+            "utils",
+            "docs",
+        ],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        encoding="utf-8",
+    )
+    assert "# CLI" in result.stdout
+    assert "**Arguments**" in result.stdout
+
+
 def test_doc_file_not_existing():
     result = subprocess.run(
         [

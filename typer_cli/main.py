@@ -1,6 +1,7 @@
 import importlib.util
 import re
 import sys
+import types
 from pathlib import Path
 from typing import Any, List, Optional, cast
 
@@ -69,7 +70,7 @@ class TyperCLIGroup(typer.core.TyperGroup):
         maybe_add_run_to_cli(self)
 
 
-def get_typer_from_module(module: Any) -> Optional[typer.Typer]:
+def get_typer_from_module(module: types.ModuleType) -> Optional[typer.Typer]:
     # Try to get defined app
     if state.app:
         obj = getattr(module, state.app, None)
